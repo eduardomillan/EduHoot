@@ -164,7 +164,7 @@ test('CSV: la correspondencia sale en «texto» y vuelve igual al importar', () 
   const { parseCsv, toQuestion } = require('../../server/importCsv');
   const pairs = capitals;
   const csv = quizToCsv({ questions: [{ question: 'Capitales', type: 'matching', time: 30, pairs }] });
-  const line = csv.split('\n')[1].split(';');
+  const line = csv.split('\n').at(-1).split(';');
   assert.equal(line[0], 'matching');
   assert.equal(line[7], '');
   assert.equal(line[10], 'Francia -> París | Italia -> Roma | Alemania -> Berlín | -> Lisboa');

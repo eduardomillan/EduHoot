@@ -4,6 +4,37 @@ const { MongoClient } = require('mongodb');
 const { normalizeQuestionMeta } = require('./questionUtils');
 const { splitOrderItemsFromCsv } = require('./services/orderQuestion');
 
+// Cabecera de metadatos que pone la exportación (#30), antes de la fila «tipo;pregunta;…»:
+//   # nom: <nombre del quiz>
+//   # exportat: <fecha ISO>
+//   # etiquetes: <etiqueta>, <etiqueta>
+// Es opcional: un CSV sin ella (antiguo, a mano o de la IA) se importa igual. Solo cuentan las líneas «#» del
+// principio del fichero (antes de cualquier dato), para no tocar un texto de pregunta que empiece por «#».
+const CSV_META_KEYS = {
+  nom: 'name', nombre: 'name', name: 'name',
+  exportat: 'exported', exportado: 'exported', exported: 'exported',
+  etiquetes: 'tags', etiquetas: 'tags', tags: 'tags'
+};
+
+function splitCsvMeta(content) {
+  const text = (content || '').toString().replace(/^\uFEFF/, '');
+  const lines = text.split(/\r?\n/);
+  const meta = { name: '', exported: '', tags: [] };
+  let i = 0;
+  while (i < lines.length && (/^\s*#/.test(lines[i]) || !lines[i].trim())) {
+    const m = lines[i].match(/^\s*#\s*([^:]+?)\s*:\s*(.*?)\s*$/);
+    const key = m ? CSV_META_KEYS[m[1].toLowerCase()] : null;
+    if (key === 'tags') meta.tags = m[2].split(',').map((t) => t.trim()).filter(Boolean);
+    else if (key) meta[key] = m[2];
+    i += 1;
+  }
+  return { meta, body: lines.slice(i).join('\n') };
+}
+
+function readCsvMeta(content) {
+  return splitCsvMeta(content).meta;
+}
+
 // CSV parser (separador ;) con soporte de:
 // - Campos entrecomillados
 // - Comillas escapadas ("" => ")
@@ -11,7 +42,7 @@ const { splitOrderItemsFromCsv } = require('./services/orderQuestion');
 // Lo que pega la IA: con marcas de bloque de código (```csv … ```), a veces con «,» o tabulador en vez de «;».
 // Se quitan las vallas y se deduce el separador de la cabecera (o de la primera línea con datos).
 function prepareCsvText(content) {
-  const text = (content || '').toString().replace(/^\uFEFF/, '');
+  const text = splitCsvMeta(content).body;
   const lines = text.split(/\r?\n/).filter((l) => !/^\s*```/.test(l));
   const probe = lines.find((l) => /^\s*"?(tipo|type)"?\s*[;,\t]/i.test(l)) || lines.find((l) => l.trim());
   const count = (ch) => (probe ? probe.split(ch).length - 1 : 0);
@@ -22,7 +53,7 @@ function prepareCsvText(content) {
 }
 
 function parseCsvRecords(content, delimiterOverride) {
-  const prepared = delimiterOverride ? { text: (content || '').toString().replace(/^\uFEFF/, ''), delimiter: delimiterOverride } : prepareCsvText(content);
+  const prepared = delimiterOverride ? { text: splitCsvMeta(content).body, delimiter: delimiterOverride } : prepareCsvText(content);
   const text = prepared.text;
   const delimiter = prepared.delimiter;
   const records = [];
@@ -300,7 +331,7 @@ async function main() {
     process.exit(1);
   }
 
-  const quizName = nameArg || path.basename(csvPath, path.extname(csvPath));
+  const quizName = nameArg || readCsvMeta(fs.readFileSync(csvPath, 'utf8')).name || path.basename(csvPath, path.extname(csvPath));
 
   try {
     const result = await insertQuiz(csvPath, quizName);
@@ -315,4 +346,4 @@ if (require.main === module) {
   main();
 }
 
-module.exports = { parseCsv, diagnoseCsv, toQuestion, insertQuiz };
+module.exports = { parseCsv, diagnoseCsv, readCsvMeta, toQuestion, insertQuiz };

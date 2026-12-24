@@ -81,3 +81,38 @@ test('POST /api/upload-csv sigue aceptando el CSV de EduHoot', async () => {
   const body = await res.json();
   assert.equal(body.count, 1);
 });
+
+// #30: el nombre y las etiquetas viajan en la cabecera del CSV exportado.
+function uploadCsv(filename, content, fields = {}) {
+  const form = new FormData();
+  form.append('file', new Blob([content], { type: 'text/csv' }), filename);
+  Object.entries(fields).forEach(([k, v]) => form.append(k, v));
+  return fetch(`${baseUrl}/api/upload-csv`, { method: 'POST', body: form });
+}
+
+const EXPORTED_CSV = [
+  '# nom: Capitals d\'Europa',
+  '# exportat: 2026-12-24T09:00:00.000Z',
+  '# etiquetes: geografia, 1r ESO',
+  'tipo;pregunta;r1;r2;r3;r4;tiempo;correcta;imagen;video;texto;numero;tolerancia',
+  'quiz;¿Capital de Francia?;Paris;Roma;Londres;Berlín;20;1;;;;;'
+].join('\n');
+
+test('POST /api/upload-csv: sin nombre en el formulario usa el «# nom:» y las etiquetas del CSV, y la exportación las vuelve a escribir', async () => {
+  const res = await uploadCsv('capitals-20261224-090000.csv', EXPORTED_CSV, { visibility: 'public' });
+  assert.equal(res.status, 200);
+  const body = await res.json();
+  assert.equal(body.name, "Capitals d'Europa");
+  const csv = await (await fetch(`${baseUrl}/api/quizzes/${body.id}/csv`)).text();
+  const lines = csv.split('\n');
+  assert.equal(lines[0], "# nom: Capitals d'Europa");
+  assert.match(lines[1], /^# exportat: \d{4}-\d\d-\d\dT/);
+  assert.equal(lines[2], '# etiquetes: geografia, 1r-eso');
+});
+
+test('POST /api/upload-csv: el nombre del formulario manda sobre el «# nom:»; sin ninguno, el del fichero', async () => {
+  const named = await (await uploadCsv('x.csv', EXPORTED_CSV, { name: 'Un altre nom' })).json();
+  assert.equal(named.name, 'Un altre nom');
+  const old = await (await uploadCsv('repas.csv', EXPORTED_CSV.split('\n').slice(3).join('\n'))).json();
+  assert.equal(old.name, 'repas');
+});

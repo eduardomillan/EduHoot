@@ -40,7 +40,7 @@ test('Moodle: una «ordering» con un solo elemento o repetida s\'omet amb el mo
 
 test('CSV: la sortida escriu ordenar amb els elements en ordre correcte a «texto», i l\'entrada els torna', () => {
   const csv = quizToCsv({ name: 'Arranque', questions: [ORDER] });
-  const line = csv.split('\n')[1];
+  const line = csv.split('\n').at(-1);
   assert.match(line, /^order;Pasos del arranque;/);
   assert.match(line, /Encender\|Cargar\|Iniciar/);
   const [row] = parseCsv(csv);

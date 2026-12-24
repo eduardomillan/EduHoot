@@ -192,7 +192,8 @@ test('CRUD de quiz: crear, leer y listar en público', async () => {
   const csv = await request(`/api/quizzes/${id}/csv`);
   assert.equal(csv.status, 200);
   assert.match(csv.headers.get('content-disposition') || '', /filename="quiz-de-integracion-\d{8}-\d{6}\.csv"/);
-  assert.match(await csv.text(), /^tipo;pregunta;r1;r2;r3;r4;tiempo;correcta;imagen;video;texto;numero;tolerancia\n/,
+  // Primer les línies de metadades (#30) i després la capçalera de 13 columnes, la que espera importCsv.js.
+  assert.match(await csv.text(), /^# nom: Quiz de integración\n# exportat: \d{4}-\d\d-\d\dT[^\n]+\n# etiquetes: [^\n]*\ntipo;pregunta;r1;r2;r3;r4;tiempo;correcta;imagen;video;texto;numero;tolerancia\n/,
     'la capçalera de 13 columnes no canvia: és la que espera importCsv.js');
 
   const pub = await request('/api/public-quizzes');

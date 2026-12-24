@@ -628,6 +628,24 @@ test('subir CSV: sin archivo avisa; con archivo envía nombre y token y ofrece j
     await expect(page).toHaveURL(/\/create\/quiz-creator\/\?id=n1$/);
 });
 
+test('subir CSV: el «# nom:» de un CSV exportado rellena el nombre, sin pisar uno escrito a mano (#30)', async ({ page }) => {
+    await mockBackend(page);
+    await openCreate(page);
+    await page.locator('#csv-import summary').click();
+    const exported = (name) => Buffer.from('# nom: ' + name + '\n# exportat: 2026-12-24T09:00:00.000Z\n# etiquetes: mates\ntipo;pregunta\n');
+    await page.locator('#csv-file').setInputFiles({ name: 'a.csv', mimeType: 'text/csv', buffer: exported('Sumes') });
+    await expect(page.locator('#csv-name')).toHaveValue('Sumes');
+    // Otro fichero exportado sustituye el nombre puesto por el anterior; uno sin cabecera lo deja vacío.
+    await page.locator('#csv-file').setInputFiles({ name: 'b.csv', mimeType: 'text/csv', buffer: exported('Restes') });
+    await expect(page.locator('#csv-name')).toHaveValue('Restes');
+    await page.locator('#csv-file').setInputFiles({ name: 'c.csv', mimeType: 'text/csv', buffer: Buffer.from('tipo;pregunta\n') });
+    await expect(page.locator('#csv-name')).toHaveValue('');
+    // Un nombre escrito a mano se queda.
+    await page.locator('#csv-name').fill('El meu');
+    await page.locator('#csv-file').setInputFiles({ name: 'd.csv', mimeType: 'text/csv', buffer: exported('Sumes') });
+    await expect(page.locator('#csv-name')).toHaveValue('El meu');
+});
+
 test('subir CSV: el botón «Jugar» abre la partida', async ({ page }) => {
     await mockBackend(page, { user: TEACHER });
     await openCreate(page);

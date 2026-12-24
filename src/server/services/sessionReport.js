@@ -41,7 +41,25 @@ function buildQuizCsvFileName(quizName, timestampMs) {
   return `${slugifyForFilename(quizName) || 'quiz'}-${formatTimestampForFilename(timestampMs)}.csv`;
 }
 
-function quizToCsv(quiz) {
+// Valor de una línea «# clave: valor» del CSV: en una línea y sin «"» ni «;», para que un importador anterior
+// a la #30 (que no conoce estas líneas y las descarta por tener menos de 8 columnas) no las lea como datos.
+function csvMetaValue(value) {
+  return String(value === undefined || value === null ? '' : value)
+    .replace(/[\r\n]+/g, ' ').replace(/"/g, "'").replace(/;/g, ',').trim();
+}
+
+// Metadatos al principio del CSV (#30): nombre, fecha de exportación y etiquetas. Al importar, el nombre y las
+// etiquetas se recuperan (`readCsvMeta` en importCsv.js).
+function quizCsvMetaLines(quiz, timestampMs) {
+  const tags = (Array.isArray(quiz.tags) ? quiz.tags : []).map(csvMetaValue).map((t) => t.replace(/,/g, ' ')).filter(Boolean);
+  return [
+    `# nom: ${csvMetaValue(quiz.name)}`,
+    `# exportat: ${new Date(timestampMs || Date.now()).toISOString()}`,
+    `# etiquetes: ${tags.join(', ')}`
+  ];
+}
+
+function quizToCsv(quiz, { timestampMs } = {}) {
   const header = 'tipo;pregunta;r1;r2;r3;r4;tiempo;correcta;imagen;video;texto;numero;tolerancia';
   const lines = (quiz.questions || []).map((q) => {
     const answers = Array.isArray(q.answers) ? q.answers : ['', '', '', ''];
@@ -104,7 +122,7 @@ function quizToCsv(quiz) {
     ];
     return row.join(';');
   });
-  return [header].concat(lines).join('\n');
+  return [...quizCsvMetaLines(quiz, timestampMs), header].concat(lines).join('\n');
 }
 
 // Al arrancar el proceso, reengancha la limpieza de los informes ya escritos en disco:

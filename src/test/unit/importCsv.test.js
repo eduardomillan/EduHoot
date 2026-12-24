@@ -68,3 +68,34 @@ test('toQuestion genera numeric con número y tolerancia', () => {
   assert.equal(q.numericAnswer, 1.41);
   assert.equal(q.tolerance, 0.01);
 });
+
+// #30: cabecera de metadatos de la exportación.
+const { readCsvMeta } = require('../../server/importCsv');
+const { quizToCsv } = require('../../server/services/sessionReport')({ players: { getPlayers: () => [] } });
+
+test('readCsvMeta lee nombre, fecha y etiquetas de las líneas «#» del principio, y parseCsv las ignora', () => {
+  const csv = ['# nom: Sumes, restes', '# exportat: 2026-12-24T09:00:00.000Z', '# etiquetes: matemàtiques, 1r ESO', SAMPLE_CSV].join('\n');
+  assert.deepEqual(readCsvMeta(csv), { name: 'Sumes, restes', exported: '2026-12-24T09:00:00.000Z', tags: ['matemàtiques', '1r ESO'] });
+  assert.equal(parseCsv(csv).length, 2);
+});
+
+test('readCsvMeta: un CSV sin cabecera devuelve vacío y se importa igual', () => {
+  assert.deepEqual(readCsvMeta(SAMPLE_CSV), { name: '', exported: '', tags: [] });
+  assert.equal(parseCsv(SAMPLE_CSV).length, 2);
+});
+
+test('parseCsv: una comilla sin cerrar en la cabecera no se traga las preguntas', () => {
+  assert.equal(parseCsv('# nom: El "quiz\n' + SAMPLE_CSV).length, 2);
+});
+
+test('quizToCsv: cabecera con nombre, fecha y etiquetas, sin «"» ni «;», y vuelve igual al importar', () => {
+  const quiz = { name: 'El "quiz"; 1r', tags: ['mates', 'a;b'], questions: [{ type: 'quiz', question: 'P', answers: ['A', 'B', '', ''], correct: 1, time: 20 }] };
+  const csv = quizToCsv(quiz, { timestampMs: Date.UTC(2026, 11, 24, 9, 0, 0) });
+  const lines = csv.split('\n');
+  assert.deepEqual(lines.slice(0, 3), ["# nom: El 'quiz', 1r", '# exportat: 2026-12-24T09:00:00.000Z', '# etiquetes: mates, a b']);
+  assert.match(lines[3], /^tipo;pregunta;/);
+  assert.deepEqual(readCsvMeta(csv), { name: "El 'quiz', 1r", exported: '2026-12-24T09:00:00.000Z', tags: ['mates', 'a b'] });
+  const rows = parseCsv(csv);
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].pregunta, 'P');
+});

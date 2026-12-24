@@ -345,7 +345,7 @@
                         <h3 class="ia-pane__head"><span class="ia-pane__ico" aria-hidden="true">📄</span><span class="ia-pane__num">1</span>{{ t('btnUploadCsv') }}</h3>
                         <div>
                             <form id="csv-form" ref="csvForm" @submit.prevent="uploadCsv">
-                                <input id="csv-file" ref="csvFile" type="file" accept=".csv,text/csv,.xml,application/xml,text/xml,.gift,.txt,text/plain" required :title="t('tipImpFile')">
+                                <input id="csv-file" ref="csvFile" type="file" @change="onCsvFileChange" accept=".csv,text/csv,.xml,application/xml,text/xml,.gift,.txt,text/plain" required :title="t('tipImpFile')">
                                 <input id="csv-name" type="text" :title="t('tipImpName')" :placeholder="t('namePlaceholder')" v-model="imp.csvName">
                                 <button type="submit" :title="t('tipImpUpload')">{{ t('btnUploadCsv') }}</button>
                             </form>

@@ -218,6 +218,7 @@ Vue.createApp(libraryApp).mount('#library-app');
 // Estado de las importaciones (CSV y Kahoot); el del generador IA es iaState.
 var importState = Vue.reactive({
     csvName: '',
+    csvNameFromFile: '',
     csvStatus: { text: '', playId: null },
     kahootUrl: '',
     kahootVisibility: 'public',
@@ -471,6 +472,29 @@ var toolsApp = {
                 ia.status = { text: t('uploadCsvError'), playId: null };
             }
         },
+        // Al elegir un CSV exportado por EduHoot, su línea «# nom:» (#30) rellena el nombre, que se puede cambiar.
+        // Solo se sustituye un nombre vacío o el puesto por otro fichero, nunca uno escrito a mano.
+        onCsvFileChange: function(){
+            var imp = this.imp;
+            var fileInput = this.$refs.csvFile;
+            var file = fileInput && fileInput.files && fileInput.files[0];
+            var keep = imp.csvName && imp.csvName.trim() && imp.csvName !== imp.csvNameFromFile;
+            if(!keep && imp.csvNameFromFile){ imp.csvName = ''; }
+            imp.csvNameFromFile = '';
+            if(!file || keep || !/\.(csv|txt)$/i.test(file.name || '')) return;
+            file.slice(0, 4096).text().then(function(head){
+                var lines = head.replace(/^\uFEFF/, '').split(/\r?\n/);
+                for(var i = 0; i < lines.length && (/^\s*#/.test(lines[i]) || !lines[i].trim()); i++){
+                    var m = lines[i].match(/^\s*#\s*(nom|nombre|name)\s*:\s*(.*?)\s*$/i);
+                    if(m && m[2]){
+                        if(fileInput.files[0] !== file || (imp.csvName && imp.csvName.trim())) return;
+                        imp.csvName = m[2];
+                        imp.csvNameFromFile = m[2];
+                        return;
+                    }
+                }
+            }).catch(function(){});
+        },
         // Importar CSV
         uploadCsv: async function(){
             var imp = this.imp;
@@ -502,6 +526,7 @@ var toolsApp = {
                 imp.csvStatus = { text: t('importSuccess') + ': ' + result.name + ' (' + result.count + ')' + skippedText + ' ', playId: result.id };
                 this.$refs.csvForm.reset();
                 imp.csvName = '';
+                imp.csvNameFromFile = '';
                 rememberClaimableQuizId(result.id);
                 socket.emit('requestDbNames');
                 fetchWithFilters();

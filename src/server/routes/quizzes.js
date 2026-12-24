@@ -2,7 +2,7 @@ const express = require('express');
 const { logRouteError, logEvent, errFields } = require('../logging/events');
 const multer = require('multer');
 const path = require('path');
-const { parseCsv, diagnoseCsv, toQuestion } = require('../importCsv');
+const { parseCsv, diagnoseCsv, readCsvMeta, toQuestion } = require('../importCsv');
 const { parseMoodleXml } = require('../services/moodleXmlImport');
 const { parseGift } = require('../services/giftImport');
 const { detectImportFormat } = require('../services/importFormat');
@@ -199,8 +199,9 @@ module.exports = function createQuizzesRouter({
       if (!canUseQuiz(quiz, viewerOf(req))) {
         return res.status(403).json({ error: 'No autorizado para descargar este quiz.' });
       }
-      const csv = quizToCsv(quiz);
-      const fileName = buildQuizCsvFileName(quiz.name);
+      const now = Date.now();
+      const csv = quizToCsv(quiz, { timestampMs: now });
+      const fileName = buildQuizCsvFileName(quiz.name, now);
       res.setHeader('Content-Type', 'text/csv; charset=utf-8');
       res.setHeader('Content-Disposition', `attachment; filename="${fileName}"`);
       return res.send(csv);
@@ -553,8 +554,11 @@ module.exports = function createQuizzesRouter({
       return res.status(400).json({ error: 'Selecciona un archivo para importar.' });
     }
 
+    // Nombre: el del formulario; si no, el «# nom:» del CSV exportado (#30); si no, el del fichero.
+    const csvMeta = readCsvMeta(req.file.buffer.toString('utf8'));
     const quizName =
       (req.body.name && req.body.name.trim()) ||
+      csvMeta.name ||
       path.basename(req.file.originalname, path.extname(req.file.originalname));
 
     try {
@@ -579,7 +583,8 @@ module.exports = function createQuizzesRouter({
         logEvent('upload-csv:empty', { filename: req.file.originalname, size: req.file.size, ...diagnosis });
         return res.status(400).json({ error: 'No se encontraron preguntas en el archivo. Comprueba que cada fila tenga las 13 columnas separadas por «;» y que empiece por la cabecera «tipo;pregunta;r1;…».' });
       }
-      const tags = normalizeTags(req.body.tags ? [].concat(req.body.tags) : []);
+      // Etiquetas: las del formulario (cuadro de la IA); si no hay, las del «# etiquetes:» del CSV.
+      const tags = normalizeTags(req.body.tags ? [].concat(req.body.tags) : csvMeta.tags);
       const ownerToken = (req.body.ownerToken || req.headers['x-owner-token'] || '').toString().trim();
       const language = cleanMetaText(req.body.language, 40);
       const license = cleanMetaText(req.body.license, 120);
