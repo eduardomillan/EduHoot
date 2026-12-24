@@ -8,6 +8,9 @@ El format es basa en [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 i este projecte segueix, de manera flexible, el
 [Versionat Semàntic](https://semver.org/).
 
+Què porta cada etiqueta de stage (`stage-AAAA.MM.DD-N`), des del cicle de la
+1.1.0, està en `STAGING.md`.
+
 Les versions de l'1.0.0 a l'1.0.7 són una reconstrucció retroactiva a partir
 de l'historial de Git (missatges de commit i el camp `version` de
 `src/package.json`), ja que este fitxer no existia abans d'ara.
@@ -15,6 +18,16 @@ de l'historial de Git (missatges de commit i el camp `version` de
 Les versions 1.0.2 i 1.0.5 van tindre en el seu moment una nota de versió
 pròpia (`RELEASE-X.Y.Z.md`); el seu contingut ja està integrat ací i als
 fitxers corresponents, i els originals es van eliminar.
+
+## [Sense publicar]
+
+### Afegit
+- **Portada: «I a més…» enllaçat amb el curs** (W34): cada característica porta a l'apartat del curs d'EduHoot (`/curs/`) que l'explica, en castellà si la portada està en castellà i en valencià en la resta d'idiomes; tota la targeta és l'enllaç. Tres característiques noves en «Totes les característiques»: mode paper, portar els qüestionaris a Aules (Moodle i SCORM) i Time Attack. L'app instal·lable i Time Attack van sense enllaç perquè el curs encara no els explica.
+- **CSV d'exportació amb nom, data i etiquetes** (#30): el CSV d'un quiz comença amb `# nom:`, `# exportat:` i `# etiquetes:`. En importar-lo es recuperen el nom (si el formulari no en porta cap; abans es prenia del nom del fitxer) i les etiquetes; en `/create`, «Importar CSV» posa el nom en el camp en triar el fitxer, i es pot canviar. Els CSV sense estes línies s'importen com sempre, i les versions anteriors d'EduHoot les ignoren (`readCsvMeta`, `server/importCsv.js`).
+
+### Canviat
+- **Portada**: «Set tipus de pregunta, més enquestes» (abans deia sis), en els 10 idiomes.
+- **Textos en valencià**: 26 textos que la interfície prenia del català passen a tindre forma valenciana: «Vore» en lloc de «Veure» (per exemple, «Vore més», «Vore rànquing», «Vore el meu resultat») i «Guardar» en lloc de «Desar» («Guardar en el meu compte», «Guardar en favorits», «Guardat»). `npm run i18n:va` també detecta ara «veure», «desar» i «petit».
 
 ## [2.2.0] - 2026-12-12
 
@@ -27,12 +40,12 @@ fitxers corresponents, i els originals es van eliminar.
 - **Número del quiz** (`Qüestionari #146`) junt al nom en la visualització del quiz, en Partides i Deures (llistes i detall); la paraula va en l'idioma de la interfície.
 - **Detall de respostes en Partides i Deures**: secció «Respostes» amb dues vistes. «Per alumne» (un alumne o tots per a comparar; en deures, cada intent) i «Per pregunta» (totes juntes o una sola), amb el total de cada fila i columna, les respostes parcials pel seu valor i la resposta correcta opcional (casella recordada en la sessió). Ordenable per alumne, pregunta i total; mida de lletra triable (Auto baixa fins a 9 pt i, si no cap, barra de desplaçament); descàrrega en CSV de la vista actual. El servidor ara guarda, en acabar la partida, el valor de les respostes parcials (`ratios`) i `GET /api/homeworks/:code/results` torna les respostes de cada intent.
 - **Partides i Deures: filtre de text i total**: camp «Filtrar per quiz o autor» (compartit entre les dues pantalles i recordat en la sessió), «Total: N» o «Total: N de M», i la mateixa opció «96» al paginador que la biblioteca.
-- **Del detall d'un quiz a les seues partides i deures**: botons 🕹️ i 🗂️ a la dreta de la barra, que obrin `/create/partidas/` o `/create/homework/` filtrades per eixe quiz (`?quizId=`) amb un avís amb el nom del quiz, «Veure tots» i la icona de l'altra llista. Els botons de la barra són ara només icona amb ajuda emergent; «Deures» passa a «Deure» en singular.
+- **Del detall d'un quiz a les seues partides i deures**: botons 🕹️ i 🗂️ a la dreta de la barra, que obrin `/create/partidas/` o `/create/homework/` filtrades per eixe quiz (`?quizId=`) amb un avís amb el nom del quiz, «Vore tots» i la icona de l'altra llista. Els botons de la barra són ara només icona amb ajuda emergent; «Deures» passa a «Deure» en singular.
 - **Enllaç al quiz**: el títol del quiz en les llistes i en el detall de Partides i Deures du a la seua visualització, només si qui consulta té permís (`quizViewable`, `server/utils/quizAccess.js`). En Deures s'ha llevat la columna «Quiz».
 - **Administració: corregir registres** (només admin): canviar el nom d'un participant en una partida acabada o en un deure (a tots els seus intents), llevar-lo del registre i, en deures, llevar un sol intent (la resta es renumeren). Botons ✏️ i 🗑️ per fila en el detall, amb diàlegs propis (`EduhootDialog.prompt`, nou) i rastre en el registre (`admin-action`). Rutes `PATCH/DELETE /api/partidas/:id/participants`, `PATCH/DELETE /api/homeworks/:code/students` i `DELETE /api/homeworks/:code/attempts`; `services/reportEdit.js` reescriu l'informe.
 - **Portada: banner del curs obert** (`/curs/`): targeta destacada davall del titular, en els 10 idiomes, amb dos botons per a triar l'idioma del curs (valencià per defecte i castellà; els noms dels idiomes també es tradueixen) i enllaç «Curs» al menú.
 - **Detall del quiz: menú superior complet**: Inici, Biblioteca, Partides i Deures (els dos últims, amb sessió), amb els mateixos enllaços i estil que la biblioteca.
-- **Targetes de repàs: mini-frases i casella «Mostrar diàleg de resultat»**: la finestra verda o roja en comprovar una resposta mostra una de 25 mini-frases d'encert o de 30 d'error, a l'atzar, en l'idioma de la interfície (`public/data/frases-flashcards/`; cada idioma té el seu propi conjunt d'expressions col·loquials, no traduccions; l'àrab, en darija del Marroc). La casella, activa per defecte i amb ajuda, permet no veure estes finestres. Textos en 9 idiomes.
+- **Targetes de repàs: mini-frases i casella «Mostrar diàleg de resultat»**: la finestra verda o roja en comprovar una resposta mostra una de 25 mini-frases d'encert o de 30 d'error, a l'atzar, en l'idioma de la interfície (`public/data/frases-flashcards/`; cada idioma té el seu propi conjunt d'expressions col·loquials, no traduccions; l'àrab, en darija del Marroc). La casella, activa per defecte i amb ajuda, permet no vore estes finestres. Textos en 9 idiomes.
 - **Editor: reordenar les preguntes** (W33): cada targeta té ▲ ▼ i un camp «Mou a la posició»; el paginador segueix la pregunta. Textos en 9 idiomes.
 - **Generador amb IA: idioma «Valencià»** (#40-1): opció nova, preseleccionada amb la interfície en valencià; el prompt demana valencià normatiu (AVL).
 - **Detector de formes catalanes sense equivalent valencià** (#40-5): `npm run i18n:va` i test; 18 textos completats en valencià.
@@ -57,7 +70,7 @@ fitxers corresponents, i els originals es van eliminar.
 - **Pantalla d'un quiz** (W14, avanç de W17): `/create/quiz/?id=…`, a la qual duen el botó 👁️ i el nom del quiz de la biblioteca. Mostra preguntes (tipus, respostes correctes, imatge, temps i punts) en targetes o llista, amb paginador, casella «Mostrar respostes» i Vertader/Fals en l'idioma del quiz; un bloc d'**estadístiques** (propietari, dates, partides, jugadors, valoració, durada, tipus, rànquing de Solo…, i el correu només per a admins) i els botons de la biblioteca, amb el mateix desplegable d'**Exportar**.
 - **Editar una sola pregunta**: des de la pantalla del quiz, l'editor mostra només eixa pregunta (sense «Jugar sense guardar», amb «Guardar»), avisa en eixir només si hi ha canvis («Editar» o «No guardar») i torna a la pantalla i pàgina d'origen. El quiz sense canvis ja no demana confirmació en cancel·lar (també a l'editor complet).
 - **Editor de quizzes redissenyat** (`/create/quiz-creator/`): usa l'estil comú de la resta de pantalles (capçalera amb Inici i Biblioteca, recuadres de visibilitat i dades, camps separats, vora groga a cada pregunta); **vista Targetes o Llista** (fins a 3 targetes per fila, 2 o 1 segons l'amplada); **paginador** a dalt, a baix i flotant, amb «Per pàgina»; imatges i vídeos amb mida adaptada a la finestra; el subtítol mostra «Editant quiz ID n · Nom» i canvia en escriure. La correcta es marca dins de cada resposta (botó de ràdio en Quiz i casella en Resposta múltiple), i **Vertader/Fals** té dues opcions fixes en l'idioma de la interfície en lloc de camps de text. S'ha llevat la barra flotant de botons i el camp «Resposta correcta (1-4)».
-- **Biblioteca**: botons en l'ordre Editar després de Veure, i Exportar l'últim abans d'Eliminar; el nom del quiz duu a la seua pantalla. A la portada i a l'inici ràpid, «Professorat» i «Accés professorat» passen a dir **Biblioteca**.
+- **Biblioteca**: botons en l'ordre Editar després de Vore, i Exportar l'últim abans d'Eliminar; el nom del quiz duu a la seua pantalla. A la portada i a l'inici ràpid, «Professorat» i «Accés professorat» passen a dir **Biblioteca**.
 - **API**: `GET /api/quizzes/:id` torna també `ownerNickname`, les dates i la valoració, i `ownerEmail` només a admins.
 - **Ajuda emergent en el Generador IA i en Importar**: la primera vegada que s'obri la secció (en el generador, per cada vista) es mostra un modal que explica com funciona, amb «No tornar a mostrar» i una icona «?» per a tornar-hi. `EduhootDialog` admet una casella opcional i llista numerada.
 - **Peu comú en «Deures» i «Partides»** (NT35): el mateix peu que la biblioteca, amb la versió i els enllaços de privacitat, galetes i codi font.
@@ -82,7 +95,7 @@ fitxers corresponents, i els originals es van eliminar.
 - **Icones ⏱️ i 👻 de Solo**: passen del 300 % al 200 % del tamany original (48 px en escriptori, 42 en mòbil), perquè ocupen menys alt.
 - **Generador amb IA: el nom del quiz i almenys una etiqueta (nivell o tema) són obligatoris** per a pujar-lo.
 - **Paginador a 6 per defecte** (W24): «Partides» i «Deures» mostren 6 elements per pàgina mentre no es trie un altre valor (abans «Ajustar a la finestra», que continua disponible).
-- **Crear un quiz** (NT31–NT34): en guardar amb sessió es torna a l'origen (`?from=`, el referrer o la biblioteca); el nom exigix almenys 3 caràcters (client i servidor en crear; editar quizzes antics amb nom curt segueix permés); un únic avís llista tot el que falta i el focus va al primer camp; en obrir un quiz nou el focus va al nom; les preguntes sense text bloquegen el guardat en lloc d'esborrar-se; amb nom buit el servidor desa «Quiz N».
+- **Crear un quiz** (NT31–NT34): en guardar amb sessió es torna a l'origen (`?from=`, el referrer o la biblioteca); el nom exigix almenys 3 caràcters (client i servidor en crear; editar quizzes antics amb nom curt segueix permés); un únic avís llista tot el que falta i el focus va al primer camp; en obrir un quiz nou el focus va al nom; les preguntes sense text bloquegen el guardat en lloc d'esborrar-se; amb nom buit el servidor guarda «Quiz N».
 - **Grup «Noms» de la sala** (NT20): només és visible i actiu quan l'alumnat escriu el seu nom.
 - **Lectura TTS en l'idioma del quiz** (NT22): usa l'idioma del contingut, no el de la interfície.
 
@@ -107,7 +120,7 @@ fitxers corresponents, i els originals es van eliminar.
 - **Targetes de repàs**: «Elegir otro quiz» no mostrava res si s'havia entrat per enllaç directe (NT28).
 - **Temporitzador de la partida en directe**: mostrava la clau `timeLeft` en lloc de «Temps restant» (el traductor genèric de la capçalera trepitjava el text). Ara es tradueix en tots els idiomes.
 - **Generador amb IA**: un quiz pujat des del quadre sense nom s'anomenava «ia» (el nom del fitxer intern); ara el fitxer porta el nom del quiz. Una URL d'imatge amb `;` sense cometes ja no desplaça les columnes en esborrar-la.
-- **Quiz nou amb sessió** (NT33, NT34): s'hi desen l'idioma, la llicència i la descripció (abans es perdien) i els errors del servidor es mostren en lloc de quedar en silenci.
+- **Quiz nou amb sessió** (NT33, NT34): s'hi guarden l'idioma, la llicència i la descripció (abans es perdien) i els errors del servidor es mostren en lloc de quedar en silenci.
 
 ## [2.1.0] - 2026-12-04
 
@@ -118,7 +131,7 @@ fitxers corresponents, i els originals es van eliminar.
 - **Administració: atall `Alt+Maj+A`** per a anar a `/admin` des de la portada, la biblioteca, Partides i Deures. Només actua amb sessió d'admin i no s'activa escrivint en un camp ni en les pantalles de joc.
 - **Sincronitzar Stage ↔ producció** (`/admin/sync`, només admin): paquet descarregable amb qüestionaris, partides i deures seleccionables, en els dos sentits. Previsualització sense escriure, acció per element (ometre, sobreescriure, còpia), propietari per correu, noms de l'alumnat ofuscats per defecte, imatges per URL completa o incloses, i confirmació escrivint el nom de l'entorn. Vore `docs/SYNC_ENTORNS.md`.
 - **Imatge de fons al 40 % i 50 %** a Biblioteca, Partides i Deures.
-- **Administració: veure totes les partides i tots els deures** de tots els usuaris amb una casella a «Partides» i «Deures» (apagada per defecte; mostra el propietari). L'administració també pot veure resultats i CSV, acabar i esborrar les d'altres usuaris; recuperar una partida en curs continua sent només del seu propietari.
+- **Administració: vore totes les partides i tots els deures** de tots els usuaris amb una casella a «Partides» i «Deures» (apagada per defecte; mostra el propietari). L'administració també pot veure resultats i CSV, acabar i esborrar les d'altres usuaris; recuperar una partida en curs continua sent només del seu propietari.
 - **Generador amb IA**: admet correspondència, ordenació i enquesta (caselles, prompt i vista prèvia).
 - **Logs de diagnòstic**: tipus de partida (`gameMode`, fantasma, Time Attack, avanç), esdeveniments de deures, arrencada i aturada del servidor, caigudes i reconnexions de l'anfitrió, motius de rebuig d'unió, pila i `reqId` als errors de ruta (`X-Request-Id`).
 
@@ -161,7 +174,7 @@ fitxers corresponents, i els originals es van eliminar.
 - **Time Attack en Solo (proposta 30, fases 1 i 2)**: casella «Time Attack» amb un únic cronòmetre per a tota la partida (minuts triats per qui juga, 1–180), sense temps per pregunta; 1000 punts per encert (sense bonus de rapidesa), el rellotge no corre en la finestra de resultat ni en la pausa, «Passar» es manté i en acabar el temps la partida acaba. És compatible amb el mode fantasma (marca pròpia per durada) i té **rànquing apart i per durada** (`mode` i `timeAttackMin` en cada puntuació; pestanyes Normal i Time Attack al catàleg). Icones ⏱️ i 👻 grans sota la capçalera. Textos en 9 idiomes. 
 - **Time Attack en «Al seu ritme» (fase 3)**: casella pròpia en la sala d'espera de l'amfitrió (només en «Al seu ritme»); cada alumne tria els seus minuts (1–180) abans de començar i el servidor porta un cronòmetre global per alumne: 1000 punts per encert, sense temps per pregunta, i en acabar el temps la seua partida acaba (la pregunta en pantalla no compta). El rànquing de l'aula mostra els minuts de cada alumne i avisa que les durades són diferents. Els deures no en tenen. Textos en castellà, anglés i català (la resta cauen a l'anglés).
 - **Fantasma visible en la sala d'espera de l'alumnat**: l'amfitrió avisa en activar-lo (`setLobbyGhost`) i l'alumnat veu 👻 junt al títol del quiz.
-- **Entendre el quiz en un altre idioma (W15)**: la pregunta i les respostes porten l'atribut `lang` amb l'idioma del contingut del quiz (el camp «Idioma del contingut»), perquè el navegador òfrega traduir-les encara que la interfície estiga en un altre idioma. En Solo (i targetes), Multijugador, Jugar a l'aula i deures. El servidor envia `quizLanguage` a l'alumnat. Serveix per a entendre, no per a avaluar (les respostes escrites no es tradueixen).
+- **Entendre el quiz en un altre idioma (W15)**: la pregunta i les respostes porten l'atribut `lang` amb l'idioma del contingut del quiz (el camp «Idioma del contingut»), perquè el navegador òfrega traduir-les encara que la interfície estiga en un altre idioma. En Solo (i targetes), Multijugador, Jugar a l'aula i deures. El servidor envia `quizLanguage` a l'alumnat. Servix per a entendre, no per a avaluar (les respostes escrites no es tradueixen).
 - **Les llistes recorden la pàgina**: biblioteca, catàlegs de Solo i Multijugador, Mis partidas i Mis deberes conserven l'última pàgina en tornar del detall o en recarregar.
 - **Passar quizzes d'Stage a producció**: guia en `docs/QUIZZES_STG2PROD.md` i script `src/scripts/convert-stage-quizzes.js` (id nou a continuació del més alt de producció, propietari de producció pel correu, estadístiques a zero, sense quizzes de prova ni duplicats, i llista de les imatges pujades que cal copiar). La importació d'administració ara conserva `language`, `license` i `description`, que abans es perdien.
 - **Deures i Partides, detall més semblant**: el detall d'un deure té el botó «Tancar» de capçalera, com el de partida, i ja no du l'enllaç «Deures»; el detall d'una partida amaga la llista de partides i el paginador; i tots dos mostren el percentatge d'encert per participant.
@@ -189,7 +202,7 @@ fitxers corresponents, i els originals es van eliminar.
 
 ### Corregit
 - **Seguretat: «Mostrar respostes» desactivat**: el servidor enviava a l'alumnat la llista de jugadors amb l'historial de respostes (què van enviar i si van encertar), amb la qual es podia deduir la solució. Ara s'hi treu l'historial (`studentPlayersOf`) a `questionOver` i en reconnectar. L'amfitrió continua rebent-ho tot.
-- **Accessibilitat**: el roig dels botons de sortir i de cancel·lar la partida passa de `#da4453` (4,26:1) a `#cc3f4f` (4,78:1 amb text blanc, WCAG AA).
+- **Accessibilitat**: el roig dels botons d'eixir i de cancel·lar la partida passa de `#da4453` (4,26:1) a `#cc3f4f` (4,78:1 amb text blanc, WCAG AA).
 - **Docker Compose**: `CSP_REPORT_ONLY` arriba al contenidor (abans definir-la a `.env` no tenia efecte).
 - **Paginador del catàleg**: en solo, flashcards i multijugador s'amaga quan ja hi ha un quiz triat (abans quedava visible, sobretot la barra flotant).
 - **Proves**: la suite de Playwright (1376 proves) passava del límit de 15 min del workflow; ara 45 min i 4 workers.
@@ -234,7 +247,7 @@ fitxers corresponents, i els originals es van eliminar.
 - **Taules de detall**: les columnes secundàries tenen amplada fixa i el nom del quiz ocupa la resta. Canvien a files segons l'amplada del recuadre, no de la finestra.
 - **Mis deberes**: títols complets, id del quiz a la columna Quiz (el nom al tooltip), columnes abreujades (Alum, Term, Acab) i botons amb emoticona i tooltip.
 - **Biblioteca (detall)**: sense columna de creació i modificació; columnes abreujades.
-- **Preferències**: el panell és més clar, mostra el nom visible desat en obrir-les, i el botó «Tancar» va a sota, centrat.
+- **Preferències**: el panell és més clar, mostra el nom visible guardat en obrir-les, i el botó «Tancar» va a sota, centrat.
 - **Lobby**: les opcions de «Mode de partida» són «En directe» i «A su ritmo» (sense la descripció entre parèntesis, en els tres idiomes).
 - **Lobby**: l'icona d'EduHoot va a l'esquerra del títol del quiz, i el PIN i el QR a la dreta; en pantalles estretes, tot en una columna.
 - **Autoritme**: els botons tenen els colors, l'ombra i l'efecte en passar el ratolí dels del lobby.
@@ -288,7 +301,7 @@ fitxers corresponents, i els originals es van eliminar.
   `/dev/correspondencia/`, pantalla de l'amfitrió en `/dev/anfitrion/`):
   en desenvolupament, sense sessió; en stage, només amb rol admin; en
   producció, 404. `/dev/login` només existix en desenvolupament. Les
-  maquetes es poden veure en ca, va, es i en (selector d'idioma o `?lang=`).
+  maquetes es poden vore en ca, va, es i en (selector d'idioma o `?lang=`).
 - Amfitrió (sala): caselles i botons d'opció més grans, sense els textos
   d'ajuda fixos (ara són tooltips); les opcions van en dos blocs, caselles i ajustos, amb
   títol; totes tenen un tooltip d'ajuda, també els controls de dalt de la
@@ -298,9 +311,9 @@ fitxers corresponents, i els originals es van eliminar.
   triat en la sala i canviable durant la partida.
 - Portada: els botons no creixen en alt més del doble d'un botó normal.
 - Pantalla completa a `/solo/` i «Jugar a l'aula»: la partida ocupa tota la
-  finestra visible del navegador, en PC i en mòbil, amb un marge petit. La
+  finestra visible del navegador, en PC i en mòbil, amb un marge xicotet. La
   mida la llig `js/viewport-fit.js` (`visualViewport`), així que també
-  s'adapta quan surt el teclat. Al mode individual s'oculta el peu de
+  s'adapta quan ix el teclat. Al mode individual s'oculta el peu de
   pàgina durante la partida.
 - Lectura en veu alta de la pregunta i de les respostes (proposta 13), a
   «Jugar a l'aula» i a `/solo/`: un botó 🔊 a l'alumnat, a demanda, amb la
@@ -320,7 +333,7 @@ fitxers corresponents, i els originals es van eliminar.
   avisa i «Cargar más» mostra els següents, amb els mateixos filtres.
 - En el panell de logs, triar un tag en el desplegable ja filtra, sense
   haver de prémer «Filtrar».
-- Els distintius de dev i stage són més transparents i deixen veure el
+- Els distintius de dev i stage són més transparents i deixen vore el
   que hi ha darrere.
 - Els panells d'estadístiques i de logs s'enllacen entre ells amb un botó
   visible; en logs, la configuració (nivell, mida i «Guardar») queda
@@ -360,7 +373,7 @@ fitxers corresponents, i els originals es van eliminar.
 - El panell de logs busca també per `hostId` i `playerId`.
 - El distintiu d'entorn es veu al 50 % en les pantalles de partida de
   l'alumnat i de l'anfitrió.
-- Alumnat: pot sortir de la partida amb un botó vermell flotant (baix a
+- Alumnat: pot eixir de la partida amb un botó vermell flotant (baix a
   l'esquerra), amb confirmació. A l'anfitrió, qui ha sortit apareix a la
   mateixa llista d'estat que les respostes, amb el botó d'expulsar
   deshabilitat («Abandonó»), i no compta en el resum. Si torna, recupera el seu
@@ -368,7 +381,7 @@ fitxers corresponents, i els originals es van eliminar.
   expulsat.
 - Pantalla de l'anfitrió: «Saltar» i «Cancel·lar» a dalt de la pregunta; la
   llista d'alumnat i la d'expulsats, sota de les respostes; «Següent pregunta» i
-  «Veure rànquing» com a botons de la fila superior; el botó de següent de la
+  «Vore rànquing» com a botons de la fila superior; el botó de següent de la
   finestra de resultats queda fix a dalt.
 - En prémer «Iniciar partida», el botó es bloqueja i apareix un avís mentre la
   partida arrenca. Si el servidor rebutja l'inici, el botó torna a estar disponible.
@@ -423,7 +436,7 @@ fitxers corresponents, i els originals es van eliminar.
 
 ### Canviat
 
-- **Modo individual i flashcards**: l'icona del mode (👤 o 🔁, com a la biblioteca) apareix a l'esquerra de l'etiqueta: gran a la pantalla inicial i més petit durant la partida.
+- **Modo individual i flashcards**: l'icona del mode (👤 o 🔁, com a la biblioteca) apareix a l'esquerra de l'etiqueta: gran a la pantalla inicial i més xicotet durant la partida.
 - **Flashcards i modo individual**: el títol del quiz i l'etiqueta «Modo…» del panell són més grans.
 - **Modo individual**: el contingut del recuadro va centrat, com a flashcards, i el títol del quiz és groc corporatiu. **Flashcards**: el títol de la pantalla inicial és blanc.
 - **Modo individual i flashcards**: la cabecera va centrada; la pantalla de tarjetas es diu «Modo tarjetas» (abans, «Modo individual»).
@@ -462,7 +475,7 @@ fitxers corresponents, i els originals es van eliminar.
 - Distintius DEV i STAGE: en la segona línia, l'usuari actual a l'esquerra
   (en tots dos entorns) i l'ample × alt de la finestra a la dreta (s'actualitza
   només en redimensionar; en stage, l'etiqueta de la imatge va davall) i es poden ocultar i mostrar amb **F9**
-  (o **Alt+B**) per a veure com queda tot en producció; l'elecció es recorda
+  (o **Alt+B**) per a vore com queda tot en producció; l'elecció es recorda
   entre pantalles.
 - Solo i Flashcards (inici): si el quiz té imatge, el logo ix xicotet al seu
   costat; si no, ix gran, com en el llistat de quizzes. Deures del docent: el
@@ -512,7 +525,7 @@ fitxers corresponents, i els originals es van eliminar.
   títols en el groc del logo, títols de secció en groc suau i controls
   (filtres, ordre, etiquetes, formularis) amb l'estil de píndola fosca.
 - Els permisos d'un quiz (visibilitat i clonació) es **guarden sols** en
-  canviar-los: desapareix el botó «Desar permisos». Si el servidor els
+  canviar-los: desapareix el botó «Guardar permisos». Si el servidor els
   rebutja, es torna al valor anterior.
 - El xip de compte, «Tornar» i el distintiu DEV/STAGE s'alineen amb el
   recuadre inferior en la portada, `/create/` i `/solo/`; el distintiu ja no
@@ -559,7 +572,7 @@ fitxers corresponents, i els originals es van eliminar.
   (`/admin-*`) també són ara apps de Vue 3. Funciona igual que abans.
 
 ### Corregit
-- **Privacitat**: un quiz privat només es llegeix, es descarrega o s'inicia una partida amb ell des del seu propietari, l'administració o el dispositiu que el va crear (abans, qualsevol podia llegir-lo per id). Els públics i els per enllaç segueixen igual. Els quizzes locals del dispositiu reben una cookie `eduh_owner`.
+- **Privacitat**: un quiz privat només es llig, es descarrega o s'inicia una partida amb ell des del seu propietari, l'administració o el dispositiu que el va crear (abans, qualsevol podia llegir-lo per id). Els públics i els per enllaç segueixen igual. Els quizzes locals del dispositiu reben una cookie `eduh_owner`.
 - **Autoritme**: en reconnectar l'anfitrió, una partida ja acabada no es reobri.
 - Flashcards: el anverso de les preguntes de resposta única i de vertader/fals
   no mostrava les opcions. Ara hi ha una casella a l'inici, «Mostrar opcions de
@@ -595,7 +608,7 @@ fitxers corresponents, i els originals es van eliminar.
   es podia substituir pel text inicial d'espera si la connexió arribava
   abans que la traducció de la pàgina.
 - En obrir `/create/` amb sessió, la sessió es comprovava dues vegades i
-  un quiz pendent de desar en el compte es podia reclamar dues vegades.
+  un quiz pendent de guardar en el compte es podia reclamar dues vegades.
 - En el mode individual (`/solo/`), qui entrava des de Commons apareixia
   en el rànquing com «AAA» en lloc del seu codi públic.
 
