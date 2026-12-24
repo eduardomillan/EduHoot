@@ -183,7 +183,7 @@ test('en árabe la promo se muestra de derecha a izquierda y vuelve a izquierda 
     await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
 });
 
-test('«Y además…»: 12 características en PC, 6 en móvil y tablet, y «Todas las características» despliega hasta 33', async ({ page }) => {
+test('«Y además…»: 12 características en PC, 6 en móvil y tablet, y «Todas las características» despliega hasta 36', async ({ page }) => {
     await page.goto('/?lang=es');
     const wide = page.viewportSize().width > 1024;
     const mainItems = page.locator('.extras ul:not(.extras-more) li');
@@ -197,19 +197,44 @@ test('«Y además…»: 12 características en PC, 6 en móvil y tablet, y «Tod
     await expect(btn).toHaveAttribute('aria-expanded', 'false');
     await btn.click();
     await expect(more).toBeVisible();
-    await expect(more.locator('li')).toHaveCount(21);
+    await expect(more.locator('li')).toHaveCount(24);
     await expect(btn).toHaveAttribute('aria-expanded', 'true');
     await expect(btn).toHaveText('Menos características');
-    await expect(page.locator('.extras li:visible')).toHaveCount(33);
+    await expect(page.locator('.extras li:visible')).toHaveCount(36);
     await btn.click();
     await expect(more).toBeHidden();
     await expect(page.locator('.extras ul:not(.extras-more) li:visible')).toHaveCount(wide ? 12 : 6);
     await expect(btn).toHaveText('Todas las características');
 });
 
+test('«Y además…»: cada característica enlaza con su apartado del curso, en castellano con la portada en castellano y en valenciano con el resto (W34)', async ({ page }) => {
+    await page.goto('/?lang=es');
+    const links = page.locator('.extras li a.extras-link');
+    await expect(links).toHaveCount(34);
+    // Las que el curso aún no explica (app instalable y Time Attack) van sin enlace.
+    await expect(page.locator('.extras li > span[data-i18n]')).toHaveCount(2);
+    const es = await links.evaluateAll(els => els.map(e => e.getAttribute('href')));
+    for (const h of es) expect(h).toMatch(/^https:\/\/eduhoot\.edutictac\.es\/curs\/es\/m[0-6]\.html#[^#\s]+$/);
+    await expect(page.locator('.extras a[data-i18n="f_types"]')).toHaveAttribute('href', 'https://eduhoot.edutictac.es/curs/es/m2.html#4-los-tipos-de-pregunta');
+    await expect(page.locator('.extras a[data-i18n="f_types"]')).toHaveText('Siete tipos de pregunta, más encuestas');
+    await expect(page.locator('.extras a[data-i18n="f_types"]')).toHaveAttribute('title', 'Más en el curso de EduHoot');
+    for (const lang of ['va', 'en']) {
+        if (lang === 'va') await page.locator('#promo-lang [data-lang="va"]').click();
+        else await page.locator('#promo-lang [data-lang="en"]').click();
+        await expect(page.locator('.extras a[data-i18n="f_types"]')).toHaveAttribute('href', 'https://eduhoot.edutictac.es/curs/va/m2.html#4-els-tipus-de-pregunta');
+        await expect(page.locator('.extras a[data-i18n="f_types"]')).toHaveAttribute('hreflang', 'ca-ES-valencia');
+    }
+    await expect(page.locator('.extras a[data-i18n="f_paper"]')).toHaveAttribute('href', /\/curs\/va\/m5\.html#4-/);
+    // Toda la tarjeta es el enlace: un clic en el borde de la tarjeta lo sigue.
+    await page.route('https://eduhoot.edutictac.es/curs/**', (route) => route.fulfill({ status: 200, contentType: 'text/html', body: '<p>curs</p>' }));
+    const card = page.locator('.extras li', { has: page.locator('a[data-i18n="f_ai"]') });
+    await card.click({ position: { x: 6, y: 6 } });
+    await expect(page).toHaveURL(/\/curs\/va\/m3\.html#1-com-funciona-el-generador-ia-deduhoot$/);
+});
+
 test('las 6 más importantes son las mismas en todas las pantallas y van primero', async ({ page }) => {
     await page.goto('/?lang=es');
-    const keys = await page.locator('.extras ul:not(.extras-more) li').evaluateAll(els => els.map(e => ({ k: e.getAttribute('data-i18n'), pc: e.classList.contains('pc-only') })));
+    const keys = await page.locator('.extras ul:not(.extras-more) li').evaluateAll(els => els.map(e => ({ k: e.querySelector('[data-i18n]').getAttribute('data-i18n'), pc: e.classList.contains('pc-only') })));
     expect(keys.slice(0, 6).every(x => !x.pc)).toBe(true);
     expect(keys.slice(6).every(x => x.pc)).toBe(true);
 });
@@ -219,11 +244,11 @@ test('las características se traducen (también el botón) y el idioma se conse
     await expect(page.locator('#all-features-btn')).toHaveText('Toutes les fonctionnalités');
     await page.locator('#all-features-btn').click();
     await expect(page.locator('#all-features-btn')).toHaveText('Moins de fonctionnalités');
-    await expect(page.locator('#all-features li[data-i18n="f_pause"]')).toHaveText('Pause et +15 secondes');
+    await expect(page.locator('#all-features li [data-i18n="f_pause"]')).toHaveText('Pause et +15 secondes');
     for (const lang of ['de', 'it', 'pt', 'bg', 'ar']) {
         await page.locator('#promo-lang select.lang-more').selectOption(lang);
         await expect(page.locator('#all-features-btn')).not.toHaveText(/Toutes|Moins/);
-        await expect(page.locator('.extras li[data-i18n="f_selfpaced"]')).not.toHaveText('Modo a su ritmo');
+        await expect(page.locator('.extras li [data-i18n="f_selfpaced"]')).not.toHaveText('Modo a su ritmo');
     }
 });
 

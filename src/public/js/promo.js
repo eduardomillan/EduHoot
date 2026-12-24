@@ -122,7 +122,7 @@
   "f_video": "Vídeo «aprende y responde»",
   "f_noranking": "Partida sin ranking",
   "f_reconnect": "Reconexión automática",
-  "f_types": "Seis tipos de pregunta, más encuestas",
+  "f_types": "Siete tipos de pregunta, más encuestas",
   "f_importexport": "Importar y exportar: Moodle, CSV, Kahoot, PDF, DOC",
   "f_ai": "Generador de preguntas con IA",
   "f_library": "Biblioteca con etiquetas, carpetas y favoritos",
@@ -133,6 +133,10 @@
   "f_pwa": "App instalable en cualquier dispositivo",
   "f_a11y": "Accesible: contraste alto y ✓/✕",
   "f_qr": "Entrada por QR",
+  "f_paper": "Modo papel: sin dispositivos para el alumnado",
+  "f_aules": "Lleva tus cuestionarios a Aules (Moodle y SCORM)",
+  "f_timeattack": "Time Attack: tantas preguntas como puedas en un tiempo límite",
+  "x_course_tip": "Más en el curso de EduHoot",
   "x_all": "Todas las características",
   "x_less": "Menos características",
   "motto_1": "Cada pregunta es una puerta hacia algo nuevo",
@@ -267,7 +271,7 @@
   "f_video": "Vídeo «aprén i després respon»",
   "f_noranking": "Partida sense rànquing",
   "f_reconnect": "Reconnexió automàtica",
-  "f_types": "Sis tipus de pregunta, més enquestes",
+  "f_types": "Set tipus de pregunta, més enquestes",
   "f_importexport": "Importar i exportar: Moodle, CSV, Kahoot, PDF, DOC",
   "f_ai": "Generador de preguntes amb IA",
   "f_library": "Biblioteca amb etiquetes, carpetes i favorits",
@@ -278,6 +282,10 @@
   "f_pwa": "App instal·lable en qualsevol dispositiu",
   "f_a11y": "Accessible: contrast alt i ✓/✕",
   "f_qr": "Entrada per QR",
+  "f_paper": "Mode paper: sense dispositius per a l'alumnat",
+  "f_aules": "Porta els teus qüestionaris a Aules (Moodle i SCORM)",
+  "f_timeattack": "Time Attack: tantes preguntes com puguis en un temps límit",
+  "x_course_tip": "Més al curs d'EduHoot",
   "x_all": "Totes les característiques",
   "x_less": "Menys característiques",
   "motto_1": "Cada pregunta és una porta cap a alguna cosa nova",
@@ -412,7 +420,7 @@
   "f_video": "Vídeo «aprén i després respon»",
   "f_noranking": "Partida sense rànquing",
   "f_reconnect": "Reconnexió automàtica",
-  "f_types": "Sis tipus de pregunta, més enquestes",
+  "f_types": "Set tipus de pregunta, més enquestes",
   "f_importexport": "Importar i exportar: Moodle, CSV, Kahoot, PDF, DOC",
   "f_ai": "Generador de preguntes amb IA",
   "f_library": "Biblioteca amb etiquetes, carpetes i favorits",
@@ -423,6 +431,10 @@
   "f_pwa": "App instal·lable en qualsevol dispositiu",
   "f_a11y": "Accessible: contrast alt i ✓/✕",
   "f_qr": "Entrada per QR",
+  "f_paper": "Mode paper: sense dispositius per a l'alumnat",
+  "f_aules": "Porta els teus qüestionaris a Aules (Moodle i SCORM)",
+  "f_timeattack": "Time Attack: tantes preguntes com pugues en un temps límit",
+  "x_course_tip": "Més en el curs d'EduHoot",
   "x_all": "Totes les característiques",
   "x_less": "Menys característiques",
   "motto_1": "Cada pregunta és una porta cap a alguna cosa nova",
@@ -557,7 +569,7 @@
   "f_video": "“Learn then answer” video",
   "f_noranking": "Game without ranking",
   "f_reconnect": "Automatic reconnection",
-  "f_types": "Six question types, plus polls",
+  "f_types": "Seven question types, plus polls",
   "f_importexport": "Import and export: Moodle, CSV, Kahoot, PDF, DOC",
   "f_ai": "AI question generator",
   "f_library": "Library with tags, folders and favourites",
@@ -568,6 +580,10 @@
   "f_pwa": "Installable app on any device",
   "f_a11y": "Accessible: high contrast and ✓/✕",
   "f_qr": "Join by QR code",
+  "f_paper": "Paper mode: no devices for students",
+  "f_aules": "Take your quizzes to Aules (Moodle and SCORM)",
+  "f_timeattack": "Time Attack: as many questions as you can in a set time",
+  "x_course_tip": "More in the EduHoot course",
   "x_all": "All features",
   "x_less": "Fewer features",
   "motto_1": "Every question is a door to something new",
@@ -702,7 +718,7 @@
   "f_video": "Vidéo « apprends puis réponds »",
   "f_noranking": "Partie sans classement",
   "f_reconnect": "Reconnexion automatique",
-  "f_types": "Six types de questions, plus des sondages",
+  "f_types": "Sept types de questions, plus des sondages",
   "f_importexport": "Importer et exporter : Moodle, CSV, Kahoot, PDF, DOC",
   "f_ai": "Générateur de questions par IA",
   "f_library": "Bibliothèque avec tags, dossiers et favoris",
@@ -713,6 +729,10 @@
   "f_pwa": "Application installable sur tout appareil",
   "f_a11y": "Accessible : fort contraste et ✓/✕",
   "f_qr": "Entrée par code QR",
+  "f_paper": "Mode papier : sans appareils pour les élèves",
+  "f_aules": "Emportez vos questionnaires dans Aules (Moodle et SCORM)",
+  "f_timeattack": "Time Attack : un maximum de questions en un temps limité",
+  "x_course_tip": "Plus dans le cours EduHoot",
   "x_all": "Toutes les fonctionnalités",
   "x_less": "Moins de fonctionnalités",
   "motto_1": "Chaque question est une porte vers du nouveau",
@@ -847,7 +867,7 @@
   "f_video": "Video „erst lernen, dann antworten“",
   "f_noranking": "Spiel ohne Rangliste",
   "f_reconnect": "Automatische Wiederverbindung",
-  "f_types": "Sechs Fragetypen, dazu Umfragen",
+  "f_types": "Sieben Fragetypen, dazu Umfragen",
   "f_importexport": "Import und Export: Moodle, CSV, Kahoot, PDF, DOC",
   "f_ai": "KI-Fragengenerator",
   "f_library": "Bibliothek mit Tags, Ordnern und Favoriten",
@@ -858,6 +878,10 @@
   "f_pwa": "Installierbare App auf jedem Gerät",
   "f_a11y": "Barrierearm: hoher Kontrast und ✓/✕",
   "f_qr": "Beitritt per QR-Code",
+  "f_paper": "Papiermodus: ohne Geräte für die Lernenden",
+  "f_aules": "Fragebögen nach Aules bringen (Moodle und SCORM)",
+  "f_timeattack": "Time Attack: so viele Fragen wie möglich in fester Zeit",
+  "x_course_tip": "Mehr im EduHoot-Kurs",
   "x_all": "Alle Funktionen",
   "x_less": "Weniger Funktionen",
   "motto_1": "Jede Frage ist eine Tür zu etwas Neuem",
@@ -992,7 +1016,7 @@
   "f_video": "Video «impara e poi rispondi»",
   "f_noranking": "Partita senza classifica",
   "f_reconnect": "Riconnessione automatica",
-  "f_types": "Sei tipi di domanda, più sondaggi",
+  "f_types": "Sette tipi di domanda, più sondaggi",
   "f_importexport": "Importa ed esporta: Moodle, CSV, Kahoot, PDF, DOC",
   "f_ai": "Generatore di domande con IA",
   "f_library": "Libreria con tag, cartelle e preferiti",
@@ -1003,6 +1027,10 @@
   "f_pwa": "App installabile su qualsiasi dispositivo",
   "f_a11y": "Accessibile: alto contrasto e ✓/✕",
   "f_qr": "Accesso tramite QR",
+  "f_paper": "Modalità carta: senza dispositivi per gli studenti",
+  "f_aules": "Porta i tuoi questionari su Aules (Moodle e SCORM)",
+  "f_timeattack": "Time Attack: più domande possibili in un tempo limite",
+  "x_course_tip": "Di più nel corso di EduHoot",
   "x_all": "Tutte le funzionalità",
   "x_less": "Meno funzionalità",
   "motto_1": "Ogni domanda è una porta verso qualcosa di nuovo",
@@ -1137,7 +1165,7 @@
   "f_video": "Vídeo «aprenda e responda»",
   "f_noranking": "Jogo sem classificação",
   "f_reconnect": "Religação automática",
-  "f_types": "Seis tipos de pergunta, mais sondagens",
+  "f_types": "Sete tipos de pergunta, mais sondagens",
   "f_importexport": "Importar e exportar: Moodle, CSV, Kahoot, PDF, DOC",
   "f_ai": "Gerador de perguntas com IA",
   "f_library": "Biblioteca com etiquetas, pastas e favoritos",
@@ -1148,6 +1176,10 @@
   "f_pwa": "Aplicação instalável em qualquer dispositivo",
   "f_a11y": "Acessível: alto contraste e ✓/✕",
   "f_qr": "Entrada por QR",
+  "f_paper": "Modo papel: sem dispositivos para os alunos",
+  "f_aules": "Leva os teus questionários para o Aules (Moodle e SCORM)",
+  "f_timeattack": "Time Attack: o máximo de perguntas num tempo limite",
+  "x_course_tip": "Mais no curso do EduHoot",
   "x_all": "Todas as funcionalidades",
   "x_less": "Menos funcionalidades",
   "motto_1": "Cada pergunta é uma porta para algo novo",
@@ -1282,7 +1314,7 @@
   "f_video": "Видео „научи, после отговори“",
   "f_noranking": "Игра без класиране",
   "f_reconnect": "Автоматично повторно свързване",
-  "f_types": "Шест вида въпроси и анкети",
+  "f_types": "Седем вида въпроси и анкети",
   "f_importexport": "Импорт и експорт: Moodle, CSV, Kahoot, PDF, DOC",
   "f_ai": "Генератор на въпроси с ИИ",
   "f_library": "Библиотека с тагове, папки и любими",
@@ -1293,6 +1325,10 @@
   "f_pwa": "Инсталируемо приложение на всяко устройство",
   "f_a11y": "Достъпно: висок контраст и ✓/✕",
   "f_qr": "Влизане чрез QR код",
+  "f_paper": "Хартиен режим: без устройства за учениците",
+  "f_aules": "Пренеси тестовете си в Aules (Moodle и SCORM)",
+  "f_timeattack": "Time Attack: колкото се може повече въпроси за определено време",
+  "x_course_tip": "Още в курса на EduHoot",
   "x_all": "Всички функции",
   "x_less": "По-малко функции",
   "motto_1": "Всеки въпрос е врата към нещо съвсем ново",
@@ -1427,7 +1463,7 @@
   "f_video": "فيديو «تعلّم ثم أجب»",
   "f_noranking": "لعبة بدون ترتيب",
   "f_reconnect": "إعادة الاتصال تلقائياً",
-  "f_types": "ستة أنواع من الأسئلة مع الاستطلاعات",
+  "f_types": "سبعة أنواع من الأسئلة مع الاستطلاعات",
   "f_importexport": "استيراد وتصدير: Moodle وCSV وKahoot وPDF وDOC",
   "f_ai": "مولّد أسئلة بالذكاء الاصطناعي",
   "f_library": "مكتبة بالوسوم والمجلدات والمفضلة",
@@ -1438,6 +1474,10 @@
   "f_pwa": "تطبيق قابل للتثبيت على أي جهاز",
   "f_a11y": "متاح للجميع: تباين عالٍ وعلامتا ✓/✕",
   "f_qr": "الدخول عبر رمز QR",
+  "f_paper": "وضع الورق: بلا أجهزة للطلاب",
+  "f_aules": "انقل استبياناتك إلى Aules (Moodle وSCORM)",
+  "f_timeattack": "تحدي الوقت: أكبر عدد من الأسئلة في وقت محدد",
+  "x_course_tip": "المزيد في دورة EduHoot",
   "x_all": "كل الميزات",
   "x_less": "ميزات أقل",
   "motto_1": "كل سؤال هو باب مفتوح نحو شيء جديد",
@@ -1454,6 +1494,37 @@
  }
 };
     window.EduhootPromoTexts = TEXTS;
+    // «I a més…» (W34): cada característica enllaça amb l'apartat del curs que l'explica; el curs està en valencià
+    // i en castellà, així que la portada en castellà porta al castellà i la resta d'idiomes, al valencià.
+    var COURSE_URL = 'https://eduhoot.edutictac.es/curs/';
+    var COURSE_SECTIONS = {
+        'm1:2': ['m1', '2-la-sala-el-pin-i-les-opcions', '2-la-sala-el-pin-y-las-opciones'],
+        'm1:3': ['m1', '3-lalumnat-entra', '3-el-alumnado-entra'],
+        'm1:4': ['m1', '4-durant-la-partida', '4-durante-la-partida'],
+        'm1:5': ['m1', '5-el-final-i-linforme', '5-el-final-y-el-informe'],
+        'm2:2': ['m2', '2-la-teua-biblioteca', '2-tu-biblioteca'],
+        'm2:3': ['m2', '3-el-creador-de-qüestionaris', '3-el-creador-de-cuestionarios'],
+        'm2:4': ['m2', '4-els-tipus-de-pregunta', '4-los-tipos-de-pregunta'],
+        'm2:5': ['m2', '5-imatges-i-vídeos', '5-imágenes-y-vídeos'],
+        'm3:1': ['m3', '1-com-funciona-el-generador-ia-deduhoot', '1-cómo-funciona-el-generador-ia-de-eduhoot'],
+        'm3:6': ['m3', '6-importar-preguntes-que-ja-tens', '6-importar-preguntas-que-ya-tienes'],
+        'm4:1': ['m4', '1-al-seu-ritme-a-classe', '1-a-su-ritmo-en-clase'],
+        'm4:2': ['m4', '2-deures', '2-deberes'],
+        'm4:3': ['m4', '3-a-soles-el-mode-individual', '3-solo-el-modo-individual'],
+        'm4:4': ['m4', '4-targetes-de-repàs', '4-tarjetas-de-repaso'],
+        'm4:5': ['m4', '5-multijugador-en-una-pantalla', '5-multijugador-en-una-pantalla'],
+        'm5:1': ['m5', '1-partides-lhistorial-dels-teus-jocs', '1-partidas-el-historial-de-tus-juegos'],
+        'm5:3': ['m5', '3-portar-un-qüestionari-a-aules', '3-llevar-un-cuestionario-a-aules'],
+        'm5:4': ['m5', '4-eduhoot-sense-dispositius-per-a-lalumnat-el-mode-paper', '4-eduhoot-sin-dispositivos-para-el-alumnado-el-modo-papel'],
+        'm6:4': ['m6', '4-que-tothom-hi-puga-participar', '4-que-todo-el-mundo-pueda-participar']
+    };
+    function courseHref(key, lng){
+        var sec = COURSE_SECTIONS[key];
+        if(!sec) return '';
+        var es = lng === 'es';
+        return COURSE_URL + (es ? 'es/' : 'va/') + sec[0] + '.html#' + (es ? sec[2] : sec[1]);
+    }
+
     var lang = 'es';
 
     function apply(){
@@ -1462,6 +1533,12 @@
         document.querySelectorAll('[data-i18n]').forEach(function(el){
             var v = dict[el.getAttribute('data-i18n')];
             if(v !== undefined) el.textContent = v;
+        });
+        document.querySelectorAll('a[data-course]').forEach(function(el){
+            var href = courseHref(el.getAttribute('data-course'), lang);
+            if(href) el.setAttribute('href', href);
+            el.setAttribute('hreflang', lang === 'es' ? 'es' : 'ca-ES-valencia');
+            if(dict.x_course_tip) el.setAttribute('title', dict.x_course_tip);
         });
         document.querySelectorAll('[data-i18n-aria]').forEach(function(el){
             var v = dict[el.getAttribute('data-i18n-aria')];
