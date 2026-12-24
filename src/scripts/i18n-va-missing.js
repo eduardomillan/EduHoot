@@ -23,7 +23,7 @@ function loadDictionaries(file) {
 }
 
 // Formas catalanas que en valenciano normativo son otras (la lista se amplía a medida que aparecen).
-const CATALANISMS = /\b(aquest(a|s|es)?|aquí|aquell[a-z]*|teva|teves|seva|seves|meva|meves|avui|serveix(en)?|apareix(en)?|existeix(en)?|segueix(en)?|mostreix|surt(en)?|sortir|[a-zà-ú]+eixen?|[a-zà-ú]*(ï|ïs)|puguis?|vulguis?|pugui|vulgui|sigui|tingui|hagi)\b/i;
+const CATALANISMS = /\b(aquest(a|s|es)?|aquí|aquell[a-z]*|teva|teves|seva|seves|meva|meves|avui|serveix(en)?|apareix(en)?|existeix(en)?|segueix(en)?|mostreix|surt(en)?|sortir|[a-zà-ú]+eixen?|[a-zà-ú]*(ï|ïs)|puguis?|vulguis?|pugui|vulgui|sigui|tingui|hagi|veure|desar|desa|desat|desen|petit(a|s|es)?)\b/i;
 
 function report() {
   const out = [];

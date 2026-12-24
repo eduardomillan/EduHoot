@@ -1752,6 +1752,12 @@
             footerContactLabel: 'Incidències'
         },
         va: {
+            // Formes valencianes (AVL) dels textos ca amb «veure», «desar»… (24-12-2026).
+            favoriteAdd: 'Guardar en favorits',
+            nameSave: 'Guardar',
+            optShowQuestionCountdown: 'Vore la pregunta en el compte arrere',
+            feedbackSecondsLabel: 'Segons per a vore el resultat',
+            viewRanking: 'Vore rànquing',
             flashcardsResultDialog: 'Mostrar el diàleg de resultat',
             flashcardsResultDialogTip: 'Mostra una finestra verda o roja amb una frase curta en comprovar cada resposta. Desactiva-la per a no vore estos diàlegs.',
             optShowQuestionCountdownTip: 'Durant el 3-2-1, la pregunta apareix dalt i la compte baix. Les respostes apareixen en començar. Marcat per defecte; es recorda en este navegador.',

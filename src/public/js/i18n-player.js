@@ -392,6 +392,9 @@
       footerContactLabel: 'Incidències'
     },
     va: {
+      // Formes valencianes (AVL) dels textos ca amb «veure», «desar»… (24-12-2026).
+      blind_hint: 'Mira la pantalla per a vore la pregunta',
+      sp_finish: 'Vore el meu resultat',
       join_name_hint: 'Este és el nom que veurà el professor.',
       lobby_name_hint: 'Comprova que el teu nom apareix a la pantalla',
       lobby_reconnecting_hint: 'La partida continua reservada. No tanques esta pantalla.',
