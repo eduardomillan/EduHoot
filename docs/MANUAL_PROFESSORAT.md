@@ -36,7 +36,7 @@ Qui acaba apareix com **Acabat**.
 
 - ✋ al costat del nom: eixe alumne ha alçat la mà.
 - **Expulsar**: cal prémer dos voltes (la segona demana «Segur?»).
-- Per veure els punts i el **Top 10** en viu, marca **Mostra puntuacions i rànquing a l'anfitrió** en esta pantalla (desactivada per defecte). La casella **Puntuacions i rànquing** del lobby decideix el que veu l'alumnat.
+- Per a vore els punts i el **Top 10** en viu, marca **Mostra puntuacions i rànquing a l'anfitrió** en esta pantalla (desactivada per defecte). La casella **Puntuacions i rànquing** del lobby decideix el que veu l'alumnat.
 - Qui s'incorpora tard comença en la primera pregunta.
 - Si a un alumne se li talla la connexió, en tornar continua on estava i el
   temps de la pregunta no s'ha aturat.

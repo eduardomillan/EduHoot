@@ -5,7 +5,7 @@
 **Objetivo:** Reducir al mínimo las caídas de alumnos durante una partida en modo aula.  
 **Estimación total:** ~3-4 horas de desarrollo.
 
-**Estat (10-11-2026): implementat.** Els sis canvis estan al codi; aquest document es conserva com a referència històrica.
+**Estat (10-11-2026): implementat.** Els sis canvis estan al codi; este document es conserva com a referència històrica.
 
 ---
 

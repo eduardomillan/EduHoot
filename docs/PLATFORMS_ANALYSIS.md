@@ -76,7 +76,7 @@ tocaria fer-ho si alguna d'estes passa a `POPULAR_FEATURES.md`.
 
 - Decidir si val la pena fer el mateix anàlisi detallat que amb Kahoot i
   Wayground per a **Blooket** i **Gimkit** (les dos més pròximes en
-  concepte, segons les fonts consultades), per a veure si aporten
+  concepte, segons les fonts consultades), per a vore si aporten
   propostes noves no cobertes en `POPULAR_FEATURES.md`.
 - **Plickers** és l'únic cas on la seua idea central (sense dispositiu per
   alumne) ja coincideix exactament amb una proposta existent (31, "modo

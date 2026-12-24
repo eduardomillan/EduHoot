@@ -64,7 +64,7 @@ responsabilitats més acotades — sense canviar de tecnologia:
   propis dins de `src/server/` (seguint el patró que ja existix amb
   `importCsv.js` o `questionUtils.js`, però aplicat a tota la resta).
 - Frontend: dividir els fitxers més grans (`create.js`, `solo.js`) en
-  mòduls més petits per responsabilitat (p. ex. estat de la partida,
+  mòduls més xicotets per responsabilitat (p. ex. estat de la partida,
   renderitzat del DOM, listeners de socket), igual en JS vanilla, sense
   introduir encara cap framework.
 
@@ -102,7 +102,7 @@ habitual) cal una ferramenta que:
    (`node_modules`, molts fitxers de llibreries node.js).
 
 Això implica: una orde (`npm run build`) que cal executar cada vegada
-que canvia alguna cosa per a veure el resultat (o un mode "watch" que
+que canvia alguna cosa per a vore el resultat (o un mode "watch" que
 ho fa automàticament), una carpeta d'eixida (`dist/`) distinta del codi
 font, i una peça més en el pipeline de desplegament que **hui no existix**.
 
@@ -368,7 +368,7 @@ convertits en components Vue).
 
 Cap d'estos noms és definitiu, igual que en l'arbre de la Subfase A —
 l'objectiu és que els dos arbres es puguen llegir fitxer a fitxer, un
-davall de l'altre, per a veure exactament què canvia i què no.
+davall de l'altre, per a vore exactament què canvia i què no.
 
 Nota: la Subfase A va deixar fitxers plans (`create-*.js`, `solo-*.js`),
 no les subcarpetes `create/` i `solo/` d'estos arbres. La prova pilot de

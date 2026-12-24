@@ -242,7 +242,7 @@ docker compose up -d          # en segon pla, sense bloquejar el terminal
   mostra (es sembren sols en l'arrancada; vore «6. `src/scripts/seed-dev-data.js`»).
 - Edita codi en `src/` amb normalitat: `node --watch` reinicia el servidor
   sol dins del contenidor.
-- Si l'has alçat amb `-d`, veure els logs en viu amb `docker compose logs -f app`.
+- Si l'has alçat amb `-d`, vore els logs en viu amb `docker compose logs -f app`.
 
 **Sembrar o desfer les dades de mostra manualment, amb el contenidor ja alçat:**
 
@@ -267,7 +267,7 @@ docker compose down -v        # esborra també el volum de Mongo (torna a un est
 3. Obrir `http://localhost:3000/create/`, comprovar que ja apareixen els 5 qüestionaris de mostra, i crear-ne un de propi per a la prova.
 4. `docker compose restart app` i comprovar als logs que ara diu `Sembrats: 0` (ja existien) i que `/create/` continua mostrant exactament els mateixos 5 de mostra més el propi (no duplicats).
 5. `docker compose exec app npm run unseed:dev` i comprovar que els 5 de mostra desapareixen de `/create/` però el qüestionari propi continua ahí; `docker compose exec app npm run seed:dev` els torna a crear.
-6. Editar `src/server/server.js` (p. ex. un `console.log` temporal) amb l'estiba alçada i veure en `docker compose logs -f app` que `node --watch` reinicia sol, sense necessitat de `--build`.
+6. Editar `src/server/server.js` (p. ex. un `console.log` temporal) amb l'estiba alçada i vore en `docker compose logs -f app` que `node --watch` reinicia sol, sense necessitat de `--build`.
 7. Pujar una imatge en crear un qüestionari i comprovar que apareix en el volum `/var/lib/eduhoot/quiz-images` (dins del contenidor).
 8. `docker compose down -v` al finalitzar, per a netejar els volums de prova (això també esborra les imatges dels quizzes de dev).
 

@@ -36,7 +36,7 @@ més carrega 5 qüestionaris de mostra.
 ## Tests automàtics
 
 > **Què és Playwright?** És una ferramenta de Microsoft per a provar
-> aplicacions web automatitzant un navegador real (en aquest projecte,
+> aplicacions web automatitzant un navegador real (en este projecte,
 > Chrome) sense que ningú haja de fer clic a mà. En EduHoot s'utilitza
 > principalment per a tests de navegador (`npm run test:i18n`), però el seu
 > ús es pot estendre a qualsevol recorregut d'interfície.
